@@ -1,0 +1,22 @@
+ TestTimeoutThenReuse←{
+     ⍝ After a time-out the client thread had gone, but `State` was still 1: the next request on
+     ⍝ the same client did not open a new connection, and `Receive` waited for ever.
+     ⍝ The unanswered message also stayed, so a later response was filled into it.
+     c←R.NewClient 0
+     c.Port←8080
+     c.ClientTimeout←1
+     c.CongaTimeout←200
+     q←R.NewRequest'/HelloWorld?Delay=4'
+     _←c R.Send q
+     e←c ReceiveError q
+     e≢'Client timed out':1
+     c.State≠2:1
+     0≠≢c.Messages:1
+     q←R.NewRequest'/HelloWorld'
+     _←c R.Send q
+     r←c R.Receive q
+     '/HelloWorld'≢GetContent r:1
+     0≠≢c.Messages:1
+     _←c R.Close 0
+     0
+ }

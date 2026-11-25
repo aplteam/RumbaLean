@@ -1,0 +1,8 @@
+ ReceiveError←{
+     ⍝ ⍺ ←→ Client
+     ⍝ ⍵ ←→ Request
+     ⍝ ← ←→ The message `Receive` signalled, or '' when it returned a response
+     345::⎕DMX.EM
+     _←⍺ R.Receive ⍵
+     ''
+ }

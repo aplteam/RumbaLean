@@ -2,7 +2,8 @@
      ⍝ ⍵ ←→ Client, Reason Code, Log Message
      c r m←⍵
      _←c LogRumba c.Name,': ',m
-     _←r ⎕TPUT ⎕TID
+     _←DRC.Close c.Name                 ⍝ After a time-out the connection is still open; a late answer must not go there
+     _←r EndClientConnection c
      ⎕TKILL ⎕TID
      0
  }

@@ -1,3 +1,14 @@
+* 3.5.4 from 2026-11-30
+  * Bug fixes (client)
+    * After a client time-out the client's thread had gone, but its `State` was still 1. The next request on the
+      same client therefore did not open a new connection, and `Receive` waited for ever. The connection that
+      timed out was not closed either. Both are fixed: the connection is closed, and the next `Send` opens a new one.
+    * When a connection ended with several pipelined requests outstanding, only the first `Receive` reported
+      the error; the others waited for ever. Every outstanding request now gets the error.
+    * Requests that never got a response stayed in the client's list of messages. After reconnecting, every
+      response was then filled into the oldest of them, one message too early. They are now dropped when the
+      connection ends; `Receive` has reported the error for each of them.
+  * Tests added: `TestTimeoutThenReuse`, `TestPipelinedTimeout`.
 * 3.5.3 from 2026-11-25
   * Bug fixes
     * `OpenLogFile` crashed with `LogHTTP←2`, a legitimate value.

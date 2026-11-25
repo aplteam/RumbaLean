@@ -1,0 +1,15 @@
+ TestPipelinedTimeout←{
+     ⍝ When a connection ended with several requests outstanding, only one token was put:
+     ⍝ the first `Receive` reported the error and the others waited for ever.
+     c←R.NewClient 0
+     c.Port←8080
+     c.ClientTimeout←1
+     c.CongaTimeout←200
+     qv←R.NewRequest¨2⍴0
+     qv.RequestTarget←⊂'/HelloWorld?Delay=4'
+     _←c R.Send¨qv
+     ev←c∘ReceiveError¨qv
+     ev≢2⍴⊂'Client timed out':1
+     _←c R.Close 0
+     0
+ }

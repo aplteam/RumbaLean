@@ -4,7 +4,7 @@
      e d←⍵
      l←e≡'BlockLast'
      ⍝ Refactor with below
-     l∧0=≢d:0⊣(¯2 ⎕TPUT ⎕TID)⊣⍺.State←2
+     l∧0=≢d:¯2 EndClientConnection ⍺
      v←⍺.Messages
      ''≡v:0                     ⍝ Yes, that did happen in the past
      (326=⎕DR v)∧0=≢v:0         ⍝ Did happen as well: it might be an empty pointer
@@ -12,7 +12,6 @@
      m←i⊃v
      cm←d GatherResponseMessage m
      ~l:0
-     _←¯2 ⎕TPUT ⎕TID
-     ⍺.State←2                  ⍝ 0 New client, 1 connected, 2 closed
+     _←¯2 EndClientConnection ⍺  ⍝ State: 0 New client, 1 connected, 2 closed
      0
  }
