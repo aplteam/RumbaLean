@@ -2,6 +2,6 @@
      ⍝ ⍵ ←→ ⎕TS
      y←⍕↑⍵
      d h m s←↓'ZI2'⎕FMT 4↑2↓⍵
-     n←(¯1+⍵[1])⊃↓36 3⍴'JanFebMarAprMayJunJulAugSepOctNovDec'
+     n←(¯1+⍵[1])⊃EnglishMonthNames
      '[',d,'/',n,'/',y,':',h,':',m,':',s,' 0000]'
  }

@@ -1,0 +1,37 @@
+ TestHTTPDateToQTS←{
+     ⍝ HTTPDateToQTS accepts the three formats of RFC 9110 and returns 0 for anything else. Needs no server.
+     ⍝ No input may cause an error: a German Date header once stopped the client with an INDEX ERROR.
+     ⍝ What the client did with the German date
+     0≢R.HTTPDateToSeconds'Mo, 21 Dez 2026 07:37:07 GMT':1
+     ⍝ Two-digit years (RFC 850): never more than 50 years ahead
+     1994 2026 2076 1977 2105≢2026 2026 2026 2026 2090 R.ExpandTwoDigitYear 94 26 76 77 5:1
+     ⍝ Round trip
+     2026 12 21 7 37 7≢R.HTTPDateToQTS R.QTSToHTTPDate 2026 12 21 7 37 7:1
+     c←0 2⍴⊂''
+     ⍝ The three formats of RFC 9110, section 5.6.7
+     c⍪←'Sun, 06 Nov 1994 08:49:37 GMT'(1994 11 6 8 49 37)
+     c⍪←'Sunday, 06-Nov-94 08:49:37 GMT'(1994 11 6 8 49 37)
+     c⍪←'Sun Nov  6 08:49:37 1994'(1994 11 6 8 49 37)
+     c⍪←'Mon, 21 Dec 2026 07:37:07 GMT'(2026 12 21 7 37 7)
+     ⍝ A leap day and a leap second
+     c⍪←'Thu, 29 Feb 2024 23:59:60 GMT'(2024 2 29 23 59 60)
+     ⍝ Not valid
+     c⍪←'' 0
+     c⍪←'garbage' 0
+     c⍪←'Mo, 21 Dez 2026 07:37:07 GMT' 0
+     c⍪←'Mon, 21 dec 2026 07:37:07 GMT' 0
+     c⍪←'Mon, 21 Dec 2026 07:37:07 UTC' 0
+     c⍪←'Mon, 21 Dec 2026 07:37 GMT' 0
+     c⍪←'Mon, 00 Dec 2026 07:37:07 GMT' 0
+     c⍪←'Mon, 32 Dec 2026 07:37:07 GMT' 0
+     c⍪←'Wed, 29 Feb 2023 07:37:07 GMT' 0
+     c⍪←'Mon, 21 Dec 2026 24:00:00 GMT' 0
+     c⍪←'Mon, 21 Dec 2026 07:37:0.5 GMT' 0
+     c⍪←'Mon, 21 Dec 202 07:37:07 GMT' 0
+     (in out)←↓⍉c
+     got←R.HTTPDateToQTS¨in
+     b←out≢¨got
+     ~∨/b:0
+     _←⎕←⍪(⊂'HTTPDateToQTS fails on "'),¨(b/in),¨(⊂'" - expected '),¨(⍕¨b/out),¨(⊂', got '),¨⍕¨b/got
+     1
+ }

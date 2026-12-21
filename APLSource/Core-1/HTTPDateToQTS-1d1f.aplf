@@ -1,11 +1,13 @@
  HTTPDateToQTS←{
-     ⍝ ⍵ ←→ HTTP Date ←→ 'Tue, 17 Nov 2015 11:43:51 GMT'
-     ⍝ ← ←→ ⎕TS format (6 element)
-     ⍝ Validate the date! and Return 0 if no good!
-     ''≡⍵:0
-     p←(~⍵∊' :')⊂⍵
-     m←↓36 3⍴'JanFebMarAprMayJunJulAugSepOctNovDec'
-     v←p[3 2 1 4 5 6]
-     v[1]←1+m⍳v[1]
-     1⊃⎕VFI⍕v
+     ⍝ ⍵ ←→ HTTP date in one of the three formats a recipient must accept (RFC 9110, section 5.6.7):
+     ⍝      'Tue, 17 Nov 2015 11:43:51 GMT'    IMF-fixdate
+     ⍝      'Tuesday, 17-Nov-15 11:43:51 GMT'  RFC 850 (obsolete)
+     ⍝      'Tue Nov 17 11:43:51 2015'         asctime (obsolete)
+     ⍝ ← ←→ ⎕TS format (6 elements), or 0 when ⍵ is not a valid HTTP date
+     ⍝ ⍵ comes from the network, so no value of it may cause an error.
+     f←(~(,⍵)∊' ,-:')⊂,⍵
+     imf←(8=≢f)∧(,⊂'GMT')≡¯1↑f            ⍝ IMF-fixdate or RFC 850
+     imf:HTTPDateFieldsToQTS f[3 2 1 4 5 6]
+     7=≢f:HTTPDateFieldsToQTS f[6 1 2 3 4 5]
+     0
  }

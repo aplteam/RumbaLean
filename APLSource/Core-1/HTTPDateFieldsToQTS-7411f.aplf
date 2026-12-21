@@ -1,0 +1,15 @@
+ HTTPDateFieldsToQTS←{
+     ⍝ ⍵ ←→ year month day hour minute second, each a character vector as it appears in an HTTP date:
+     ⍝      the month is an English abbreviation such as 'Nov', the year has 4 digits, or 2 in an RFC 850 date
+     ⍝ ← ←→ ⎕TS format (6 elements), or 0 when a field is not valid
+     (y mo d h mi s)←⍵
+     ~∧/(∊y d h mi s)∊⎕D:0                ⍝ Digits only: no sign, decimal point or exponent
+     ~(≢y)∊2 4:0
+     m←1+EnglishMonthNames⍳⊂mo
+     m=13:0
+     (yy dd hh nn ss)←1⊃⎕VFI⍕y d h mi s
+     yy←(2=≢y)⊃yy((↑⎕TS)ExpandTwoDigitYear yy)
+     ~(1≤dd)∧dd≤DaysInMonth yy m:0
+     ~∧/hh nn ss<24 60 61:0               ⍝ 60 seconds: a leap second
+     yy m dd hh nn ss
+ }

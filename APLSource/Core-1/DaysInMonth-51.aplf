@@ -1,0 +1,6 @@
+ DaysInMonth←{
+     ⍝ ⍵ ←→ year month
+     ⍝ ← ←→ number of days in that month
+     (y m)←⍵
+     m⊃0 31,(28+LeapYear y),31 30 31 30 31 31 30 31 30 31
+ }

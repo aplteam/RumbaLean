@@ -1,0 +1,5 @@
+ CurrentUTCTimestamp←{
+     ⍝ ⍵ ←→ ignored
+     ⍝ ← ←→ the current UTC time in ⎕TS format (7 elements)
+     7↑∊¯1 ⎕DT'Z'
+ }

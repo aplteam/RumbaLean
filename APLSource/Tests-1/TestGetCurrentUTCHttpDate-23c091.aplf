@@ -1,8 +1,10 @@
  TestGetCurrentUTCHttpDate←{
-     ⍝ Validate formatting characters are in the result
+     ⍝ The current time comes as an IMF-fixdate with English names and GMT, and parses again. Needs no server.
      t←##.Core.GetCurrentUTCHttpDate''
-     'UTC'≢¯3↑t:1
-     ','≠3⊃t:1
-     2≠+/t=':':1
+     29≠≢t:1
+     ' GMT'≢¯4↑t:1
+     ~(⊂3↑t)∊'Mon' 'Tue' 'Wed' 'Thu' 'Fri' 'Sat' 'Sun':1
+     ~(⊂3↑8↓t)∊##.Core.EnglishMonthNames:1
+     0≡##.Core.HTTPDateToQTS t:1
      0
  }

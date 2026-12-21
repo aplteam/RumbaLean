@@ -1,12 +1,6 @@
  GetCurrentUTCHttpDate←{
-     isWin←'W'=0 0⊃'.'⎕WG'APLVersion'
-     ~isWin:1⊃##.DRC.GetProp'.' 'HttpDate'
-     ⍝ On Windows use .NET.  Avoid opening a socket on conga dll
-     ⍝ when none is required.  Prevents firewall warnings.
-     _net←⎕NS''
-     _net.⎕USING←,⊂'System'
-     UTC←_net.DateTime.UtcNow.ToString(,⊂,'r')
-     (¯3↓UTC),'UTC'
-     ⍝ Format "r" is RFC1123
-     ⍝ https://docs.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings#RFC1123
+     ⍝ ⍵ ←→ ignored
+     ⍝ ← ←→ the current time as an HTTP date in IMF-fixdate format (RFC 9110, section 5.6.7), such as
+     ⍝      'Mon, 21 Dec 2026 07:37:07 GMT'. Names are English and the zone is GMT, whatever the locale.
+     QTSToHTTPDate CurrentUTCTimestamp ⍬
  }
